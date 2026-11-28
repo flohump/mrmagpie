@@ -8,8 +8,7 @@
 #' first, then pasture, forestry and cropland. Built-up classes are substituted in the same way.
 #' The result is capped by the unprotected land of the cell.
 #'
-#' @param cells "lpjcell" (67420 cells)
-#' @return List with a magpie object (Mha) at 0.5 degree land cells
+#' @return List with a magpie object (Mha) at 0.5 degree land cells (lpjcell)
 #' @author Florian Humpenoeder
 #' @seealso \code{\link{readBendingTheCurve2}}
 #' @examples
@@ -17,16 +16,13 @@
 #' calcOutput("ConservationBTC2", aggregate = FALSE)
 #' }
 #'
-calcConservationBTC2 <- function(cells = "lpjcell") {
-  if (cells != "lpjcell") {
-    stop("Only cells = 'lpjcell' is supported")
-  }
+calcConservationBTC2 <- function() {
   consv <- readSource("BendingTheCurve2", subtype = "consv2030", convert = "onlycorrect")
 
   land <- calcOutput("LanduseInitialisation", aggregate = FALSE, cellular = TRUE, nclasses = "seven",
-                     input_magpie = TRUE, cells = cells, years = "y2020")
+                     input_magpie = TRUE, cells = "lpjcell", years = "y2020")
   wdpa <- calcOutput("ProtectedAreaBaseline", aggregate = FALSE, nclasses = "seven",
-                     cells = cells, magpie_input = TRUE)[, "y2020", "WDPA"]
+                     cells = "lpjcell", magpie_input = TRUE)[, "y2020", "WDPA"]
   types <- c("crop", "past", "forestry", "primforest", "secdforest", "other")
   avl <- as.array(collapseDim(land[, , types] - collapseDim(wdpa[, , types], dim = 3.1), dim = 2))[, 1, ]
   avl[avl < 0] <- 0

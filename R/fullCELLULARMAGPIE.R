@@ -217,21 +217,21 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
              outputStatistics = stats, file = paste0("consv_prio_areas_", ctype, ".mz"))
 
   # BTC2 conservation option in its own file, so that MAgPIE versions without it still read the file above
-  calcOutput("ConservationBTC2", cells = cells,
+  calcOutput("ConservationBTC2",
              aggregate = FALSE, round = NULL, outputStatistics = stats, file = "consv_prio_btc2_0.5.mz")
-  calcOutput("ConservationBTC2", cells = cells,
+  calcOutput("ConservationBTC2",
              aggregate = "cluster", round = roundArea,
              outputStatistics = stats, file = paste0("consv_prio_btc2_", ctype, ".mz"))
 
   # BTC2 reconversion targets of agricultural land and managed forest
-  calcOutput("ReconversionTargetsBTC2", cells = cells,
+  calcOutput("ReconversionTargetsBTC2",
              aggregate = FALSE, round = NULL, outputStatistics = stats, file = "f22_reconv_target_0.5.mz")
-  calcOutput("ReconversionTargetsBTC2", cells = cells,
+  calcOutput("ReconversionTargetsBTC2",
              aggregate = "cluster", round = roundArea,
              outputStatistics = stats, file = paste0("f22_reconv_target_", ctype, ".mz"))
 
   # BTC2 rehabilitation targets of degraded agricultural land, not read by GAMS, for reporting
-  calcOutput("ReconversionTargetsBTC2", cells = cells, pools = "rehab",
+  calcOutput("ReconversionTargetsBTC2", pools = "rehab",
              aggregate = FALSE, round = NULL, outputStatistics = stats, file = "rehab_target_0.5.mz")
 
   # intact and non-intact forest (Grassi et al. 2023), not read by GAMS, for reporting

@@ -4,13 +4,10 @@
 \alias{calcConservationBTC2}
 \title{calcConservationBTC2}
 \usage{
-calcConservationBTC2(cells = "lpjcell")
-}
-\arguments{
-\item{cells}{"lpjcell" (67420 cells)}
+calcConservationBTC2()
 }
 \value{
-List with a magpie object (Mha) at 0.5 degree land cells
+List with a magpie object (Mha) at 0.5 degree land cells (lpjcell)
 }
 \description{
 Land proposed for protection by 2030 in the Bending the Curve 2.0 (BTC2) protocol,

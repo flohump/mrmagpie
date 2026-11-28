@@ -6,16 +6,15 @@
 #' The regional targets are distributed to the cells of each AgMIP region in descending order of the
 #' restoration priority (RRp) until the target is met. A cell provides at most its pool area, and at
 #' most its 2020 cropland and pasture (pool C) or its 2020 secondary forest outside WDPA and the BTC2
-#' conservation layer (pool D), since protected forest is not harvested in MAgPIE. The part of the pool D
+#' conservation layer (pool D). The part of the pool D
 #' target that does not fit goes to pool D forest in the BTC2 conservation layer ("forest_consv"). A warning
 #' lists regions where this land is smaller than the target.
 #'
 #' Rehabilitation targets of degraded agricultural land (pool B, "rehab") are filled the same way, in
 #' descending order of the degraded share of the cell, on at most its 2020 cropland and pasture.
 #'
-#' @param cells "lpjcell" (67420 cells)
 #' @param pools pools to return: "ag" (pool C), "forest" (pool D, with "forest_consv"), "rehab" (pool B)
-#' @return List with a magpie object (Mha) at 0.5 degree land cells
+#' @return List with a magpie object (Mha) at 0.5 degree land cells (lpjcell)
 #' @author Florian Humpenoeder
 #' @seealso \code{\link{readBendingTheCurve2}}
 #' @examples
@@ -23,20 +22,16 @@
 #' calcOutput("ReconversionTargetsBTC2", aggregate = FALSE)
 #' }
 #'
-calcReconversionTargetsBTC2 <- function(cells = "lpjcell", pools = c("ag", "forest")) {
-  if (cells != "lpjcell") {
-    stop("Only cells = 'lpjcell' is supported")
-  }
+calcReconversionTargetsBTC2 <- function(pools = c("ag", "forest")) {
   area <- collapseDim(readSource("BendingTheCurve2", subtype = "pools", convert = "onlycorrect"), dim = 2)
   rrp <- collapseDim(readSource("BendingTheCurve2", subtype = "rrp", convert = "onlycorrect"), dim = 2)
   targets <- readSource("BendingTheCurve2", subtype = "targets", convert = "onlycorrect")
   land <- collapseDim(calcOutput("LanduseInitialisation", aggregate = FALSE, cellular = TRUE, nclasses = "seven",
-                                 input_magpie = TRUE, cells = cells, years = "y2020"), dim = 2)
+                                 input_magpie = TRUE, cells = "lpjcell", years = "y2020"), dim = 2)
   land <- land[getItems(area, dim = 1), , ]
   wdpa <- calcOutput("ProtectedAreaBaseline", aggregate = FALSE, nclasses = "seven",
-                     cells = cells, magpie_input = TRUE)[getItems(area, dim = 1), "y2020", "WDPA.secdforest"]
-  btc2 <- calcOutput("ConservationBTC2", aggregate = FALSE,
-                     cells = cells)[getItems(area, dim = 1), , "BTC2.secdforest"]
+                     cells = "lpjcell", magpie_input = TRUE)[getItems(area, dim = 1), "y2020", "WDPA.secdforest"]
+  btc2 <- calcOutput("ConservationBTC2", aggregate = FALSE)[getItems(area, dim = 1), , "BTC2.secdforest"]
   secdNoWdpa <- pmax(0, as.vector(land[, , "secdforest"]) - as.vector(wdpa))
   secdFree <- pmax(0, secdNoWdpa - as.vector(btc2))
 

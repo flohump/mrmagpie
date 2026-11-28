@@ -4,15 +4,13 @@
 \alias{calcReconversionTargetsBTC2}
 \title{calcReconversionTargetsBTC2}
 \usage{
-calcReconversionTargetsBTC2(cells = "lpjcell", pools = c("ag", "forest"))
+calcReconversionTargetsBTC2(pools = c("ag", "forest"))
 }
 \arguments{
-\item{cells}{"lpjcell" (67420 cells)}
-
 \item{pools}{pools to return: "ag" (pool C), "forest" (pool D, with "forest_consv"), "rehab" (pool B)}
 }
 \value{
-List with a magpie object (Mha) at 0.5 degree land cells
+List with a magpie object (Mha) at 0.5 degree land cells (lpjcell)
 }
 \description{
 Cumulative reconversion targets of the Bending the Curve 2.0 (BTC2) protocol for
@@ -22,7 +20,7 @@ m1 = 2030 target, m2 = cumulative 2050 target.
 The regional targets are distributed to the cells of each AgMIP region in descending order of the
 restoration priority (RRp) until the target is met. A cell provides at most its pool area, and at
 most its 2020 cropland and pasture (pool C) or its 2020 secondary forest outside WDPA and the BTC2
-conservation layer (pool D), since protected forest is not harvested in MAgPIE. The part of the pool D
+conservation layer (pool D). The part of the pool D
 target that does not fit goes to pool D forest in the BTC2 conservation layer ("forest_consv"). A warning
 lists regions where this land is smaller than the target.
 
