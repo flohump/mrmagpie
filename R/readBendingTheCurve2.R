@@ -24,37 +24,37 @@ readBendingTheCurve2 <- function(subtype) {
   map <- toolGetMappingCoord2Country(pretty = TRUE)
 
   # raster layers (shares of pixel area, or values) at the land cells
-  toCells <- function(r) {
-    out <- as.magpie(as.matrix(terra::extract(r, map[c("lon", "lat")], ID = FALSE)), spatial = 1)
-    dimnames(out) <- list("x.y.iso" = paste(map$coords, map$iso, sep = "."), "t" = NULL, "data" = names(r))
+  toCells <- function(layers) {
+    out <- as.magpie(as.matrix(terra::extract(layers, map[c("lon", "lat")], ID = FALSE)), spatial = 1)
+    dimnames(out) <- list("x.y.iso" = paste(map$coords, map$iso, sep = "."), "t" = NULL, "data" = names(layers))
     return(out)
   }
   # pixel shares to Mha
-  toArea <- function(r) {
-    return(r * terra::cellSize(r[[1]], unit = "ha") / 1e6)
+  toArea <- function(layers) {
+    return(layers * terra::cellSize(layers[[1]], unit = "ha") / 1e6)
   }
 
   if (subtype %in% c("consv2030", "consv2020")) {
     folder <- c(consv2030 = "LC_protected_2030", consv2020 = "LC_protected_2020")[subtype]
     files <- list.files(file.path("conservation", folder), pattern = "\\.tif$", full.names = TRUE)
-    r <- terra::rast(files)
-    names(r) <- gsub(" ", "_", sub(".*__[0-9]+_(.*)__ver.*", "\\1", basename(files)))
-    out <- toCells(toArea(r))
+    layers <- terra::rast(files)
+    names(layers) <- gsub(" ", "_", sub(".*__[0-9]+_(.*)__ver.*", "\\1", basename(files)))
+    out <- toCells(toArea(layers))
   } else if (subtype == "pools") {
     files <- c(A = "PoolA_LUH3_EII48.tif", B = "PoolB_LUH3.tif", C = "PoolC_LUH3.tif", D = "PoolD_LUH3.tif")
-    r <- terra::rast(file.path("restoration", "PoolA-D", files))
-    names(r) <- paste0("pool", names(files))
-    out <- toCells(toArea(r))
+    layers <- terra::rast(file.path("restoration", "PoolA-D", files))
+    names(layers) <- paste0("pool", names(files))
+    out <- toCells(toArea(layers))
   } else if (subtype == "rrp") {
-    r <- terra::rast(file.path("restoration", "RRp", "RRp_2025_regionnormalized.tif"))
-    r <- terra::aggregate(r, fact = 5, fun = "mean", na.rm = TRUE)
-    names(r) <- "rrp"
-    out <- toCells(r)
+    layers <- terra::rast(file.path("restoration", "RRp", "RRp_2025_regionnormalized.tif"))
+    layers <- terra::aggregate(layers, fact = 5, fun = "mean", na.rm = TRUE)
+    names(layers) <- "rrp"
+    out <- toCells(layers)
   } else if (subtype == "fnf") {
-    r <- terra::rast(file.path("restoration", "forest-nonforest", "FNF.tif"))
-    r <- terra::aggregate(r, fact = round(0.5 / terra::res(r)[1]), fun = "mean", na.rm = TRUE)
-    names(r) <- "forest"
-    out <- toCells(r)
+    layers <- terra::rast(file.path("restoration", "forest-nonforest", "FNF.tif"))
+    layers <- terra::aggregate(layers, fact = round(0.5 / terra::res(layers)[1]), fun = "mean", na.rm = TRUE)
+    names(layers) <- "forest"
+    out <- toCells(layers)
   } else if (subtype == "targets") {
     x <- as.data.frame(readxl::read_excel(file.path("restoration", "AgMIP-restoration-targets-261027.xlsx"),
                                           col_names = FALSE, .name_repair = "minimal"))

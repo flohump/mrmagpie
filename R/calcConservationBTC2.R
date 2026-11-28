@@ -54,16 +54,16 @@ calcConservationBTC2 <- function() {
   # single-type classes first, so that mixed classes take the remaining land
   ordered <- names(classTypes)[order(lengths(classTypes))]
   for (cl in ordered) {
-    a <- allocate(consv[, cl], classTypes[[cl]])
-    out <- out + a
-    avl <- avl - a
-    shortfall <- shortfall + consv[, cl] - rowSums(a)
+    allocated <- allocate(consv[, cl], classTypes[[cl]])
+    out <- out + allocated
+    avl <- avl - allocated
+    shortfall <- shortfall + consv[, cl] - rowSums(allocated)
   }
   for (typeCols in substitution) {
-    a <- allocate(shortfall, typeCols)
-    out <- out + a
-    avl <- avl - a
-    shortfall <- shortfall - rowSums(a)
+    allocated <- allocate(shortfall, typeCols)
+    out <- out + allocated
+    avl <- avl - allocated
+    shortfall <- shortfall - rowSums(allocated)
   }
 
   x <- new.magpie(rownames(out), NULL, paste0("BTC2.", c(types, "urban")), fill = 0,

@@ -67,16 +67,16 @@ calcReconversionTargetsBTC2 <- function(pools = c("ag", "forest")) {
                   sets = c("x.y.iso", "t", "pool.milestone"))
   short <- NULL
   for (r in getItems(targets, dim = 1)) {
-    i <- which(region == r)
+    inRegion <- which(region == r)
     for (p in names(poolOf)) {
       # pools sharing a target (forest, forest_consv) fill the remainder in turn; own column is still 0
       same <- names(poolOf)[poolOf == poolOf[p]]
       for (m in c("m1", "m2")) {
         target <- as.vector(targets[r, c(m1 = "y2030", m2 = "y2050")[m], poolOf[p]])
-        target <- target - sum(x[i, , paste(same, m, sep = ".")])
-        x[i, , paste(p, m, sep = ".")] <- fill(capacity[[p]][i], priority[[p]][i], target)
+        target <- target - sum(x[inRegion, , paste(same, m, sep = ".")])
+        x[inRegion, , paste(p, m, sep = ".")] <- fill(capacity[[p]][inRegion], priority[[p]][inRegion], target)
       }
-      gap <- as.vector(targets[r, "y2050", poolOf[p]]) - sum(x[i, , paste0(same, ".m2")])
+      gap <- as.vector(targets[r, "y2050", poolOf[p]]) - sum(x[inRegion, , paste0(same, ".m2")])
       if (gap > 1e-6 && p == utils::tail(same, 1)) {
         short <- c(short, paste0(r, " ", p, " ", round(gap, 2), " Mha"))
       }
