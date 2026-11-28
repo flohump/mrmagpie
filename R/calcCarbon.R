@@ -6,7 +6,7 @@
 #' @param cells "magpiecell" for 59199 cells or "lpjcell" for 67420 cells
 #'
 #' @return magpie object in cellular resolution
-#' @author Kristine Karstens, Patrick v. Jeetze
+#' @author Kristine Karstens, Patrick v. Jeetze, Florian Humpenoeder
 #'
 #' @examples
 #' \dontrun{
@@ -124,13 +124,14 @@ calcCarbon <- function(lpjml = c(natveg = "LPJmL4_for_MAgPIE_44ac93de", crop = "
     sets = c("x.y.iso", "year", "data")
   )
 
-  weight[, , getNames(carbonStocks)] <- landArea
+  weight[, , getNames(carbonStocks)] <- landArea + 10^-10
+  # forest types: 1995 potential forest area for all years; the land-area term only decides in clusters without it
   forestLand <- c("primforest", "secdforest", "forestry")
-  weight[, getYears(carbonStocks), forestLand] <- potForestArea[, getYears(carbonStocks), ]
+  weight[, , forestLand] <- setYears(potForestArea[, "y1995", ], NULL) + 10^-15 * landArea
 
   return(list(
     x = carbonStocks,
-    weight = weight + 10^-10,
+    weight = weight,
     unit = "t per ha",
     description = "Carbon in tons per hectar for different land use types.",
     note = ifelse(grasssoil, "Pasture soil carbon stocks are based on allcrop run.",
