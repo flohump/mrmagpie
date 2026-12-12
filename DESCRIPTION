@@ -1,8 +1,8 @@
 Type: Package
 Package: mrmagpie
 Title: madrat based MAgPIE Input Data Library
-Version: 1.69.0
-Date: 2026-12-01
+Version: 1.70.0
+Date: 2026-12-07
 Authors@R: c(
     person("Kristine", "Karstens", , "karstens@pik-potsdam.de", role = c("aut", "cre")),
     person("Jan Philipp", "Dietrich", , "dietrich@pik-potsdam.de", role = "aut"),
@@ -28,8 +28,8 @@ Depends:
     magclass (>= 3.17),
     mrcommons (>= 1.41.0),
     mrdrivers (>= 7.1.1),
-    mrland (>= 0.78.0),
-    mrlandcore (>= 1.1.0),
+    mrland (>= 0.83.0),
+    mrlandcore (>= 1.11.0),
     mrsoil (>= 2.0.0),
     mrwater (>= 1.13.0),
     R (>= 3.5.0)
