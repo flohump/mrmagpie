@@ -26,13 +26,19 @@ Forest area in 15 age classes. With \code{dataset = "GFAD"} (default) the
 distribution comes directly from the Global Forest Age Dataset (GFAD v1.1, Poulter et al.
 2019): per-cell class fractions times cell area, summed over the four forest types.
 With \code{dataset = "GAMI"} the *age distribution* comes from GAMI v2.1 (Besnard et al.
-2024) while the per-cell forest *area* is taken from the GFAD product. GAMI supplies only
-the within-forest age shares (12 classes, summing to 1); keeping the GFAD forest-area map
-as the spatial weight conserves each cell's total forest area and isolates the pure
-age-structure change. GAMI's 12 twenty-year classes are mapped onto the 15 GFAD ten-year
-classes (each split 50/50 into two adjacent classes; all classes >=140 yr, i.e. GAMI
+2024) while the per-cell forest *area* is taken from the GFAD product (from the 1995 land
+initialisation where GFAD has no forest). GAMI supplies only
+the within-forest age shares (12 classes, summing to 1). GAMI's 12 twenty-year classes are
+mapped onto the 15 GFAD ten-year classes (each split 50/50 into two adjacent classes; all classes >=140 yr, i.e. GAMI
 `140-160 ... >299`, collapse into `class15`, the mature bin routed to `acx` in module 28).
-Where GAMI reports no forest but GFAD does, the GFAD age shape is retained (area-conserving).
+Where GAMI reports no forest but GFAD does, the GFAD age shape is retained.
+The GAMI ages are moved back from \code{gamiYear} to 1995; stands of class15 stay there, so the classes just
+below it are empty or half filled in 1995 (class14 for \code{gamiYear = "y2010"}).
+
+With GAMI, forest of the 1995 land initialisation that the age map does not cover is added to \code{class15}
+(dry woodland and sparse boreal forest outside the GFAD mask, forest cleared between 1995 and the age map, and
+the land of stands younger than the gap between 1995 and \code{gamiYear}). The classes of each country with an
+inventory age structure (mrland \code{calcForestAgeInventory}) are then fitted to it.
 }
 \examples{
 \dontrun{
