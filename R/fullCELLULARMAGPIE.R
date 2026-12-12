@@ -329,6 +329,10 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
              outputStatistics = stats, file = paste0("cell_country_fraction_", ctype, ".mz"))
 
   # 32 forestry
+  calcOutput("PlantationClimateClass", aggregate = "cluster", round = 6,
+             outputStatistics = stats, file = paste0("f32_plant_clcl_", ctype, ".mz"))
+  calcOutput("PlantationShare", aggregate = "cluster", round = 3,
+             outputStatistics = stats, file = paste0("f32_plantedforest_", ctype, ".mz"))
   calcOutput("AfforestationMask", subtype = "noboreal", cells = cells, aggregate = "cluster", round = roundArea,
              outputStatistics = stats, file = paste0("aff_noboreal_", ctype, ".mz"))
   calcOutput("AfforestationMask", subtype = "onlytropical", cells = cells, aggregate = "cluster", round = roundArea,
@@ -340,6 +344,8 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
              round = roundArea, outputStatistics = stats, file = paste0("npi_ndc_ad_aolc_pol_", ctype, ".mz"))
   calcOutput("NpiNdcAffPol",    aggregate = "cluster", cells = cells,
              round = roundArea, outputStatistics = stats, file = paste0("npi_ndc_aff_pol_", ctype, ".mz"))
+  calcOutput("ARCapacity", lpjml = lpjml, climatetype = climatetype, aggregate = "cluster",
+             round = 6, outputStatistics = stats, file = paste0("f32_ar_capacity_", ctype, ".mz"))
 
   calcOutput("BphEffect", aggregate = "cluster", cells = cells,
              outputStatistics = stats, file = paste0("f32_bph_effect_noTCRE_", ctype, ".mz"))
@@ -371,8 +377,7 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
                outputStatistics = stats, file = paste0("f34_urbanland_", ctype, ".mz"))
   }
 
-  # 28 ageclass: forest age-class distribution from two datasets (GFAD and GAMI). Both are emitted here;
-  # which one MAgPIE reads is selected at model runtime via c28_ageclass_source in module 28.
+  # 28 ageclass: forest age classes from GAMI (read by MAgPIE) and GFAD (read by earlier MAgPIE versions)
   calcOutput("AgeClassDistribution", dataset = "GFAD", round = 6,
              aggregate = "cluster", cells = cells,
              outputStatistics = stats, file = paste0("forestageclasses_", ctype, ".mz"))
