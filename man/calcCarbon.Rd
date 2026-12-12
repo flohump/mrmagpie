@@ -31,5 +31,5 @@ calcOutput("Carbon", aggregate = FALSE)
 
 }
 \author{
-Kristine Karstens, Patrick v. Jeetze
+Kristine Karstens, Patrick v. Jeetze, Florian Humpenoeder
 }
